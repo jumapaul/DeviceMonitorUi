@@ -1,46 +1,61 @@
-# Getting Started with Create React App
+# NetWatch — Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React + TypeScript dashboard for the NetWatch Network Device Monitoring Service.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Technologies Used
 
-### `npm start`
+| Technology | Purpose |
+|---|---|
+| React 18 | UI framework |
+| TypeScript | Type safety |
+| Vite | Dev server and build tool |
+| CSS Variables | Theming and design tokens |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+```bash
+npm install
+npm run dev       # starts on http://localhost:5173
+npm run build     # production build
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Make sure the Spring Boot backend is running on `http://localhost:8080` before starting the frontend.
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Pages
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### All Devices — `/`
+The main dashboard. Shows a stats bar with total, online, offline, degraded, and stale device counts. Lists all registered devices in a table with their current status, IP address, location, last report timestamp, and stale indicator. Auto-refreshes every 30 seconds. Click any row to view device details.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Register Device — `+ Register`
+Form to register a new network device. Fields: Device ID, Name, Type (dropdown), IP Address, and Location. Redirects to the device list on success.
 
-### `npm run eject`
+### Submit Report — `Submit Report`
+Form to submit a status report for a device. Select a device from the dropdown, choose a status (ONLINE, OFFLINE, DEGRADED), and optionally add a diagnostic message. When navigated to from a device detail page, the device is pre-selected and the dropdown is locked.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Device Detail
+Shows full metadata for a single device alongside its 20 most recent status reports in reverse chronological order. Includes a stale indicator and a button to submit a report directly for that device.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Connecting to the Backend
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+The base URL is set in `src/services/api.ts`:
 
-## Learn More
+```ts
+const BASE_URL = 'http://localhost:8080/api/v1';
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Update this if your backend runs on a different host or port. The backend must have CORS enabled for `http://localhost:5173`.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+![No device registered](images/one.png)
+![Register device page](images/two.png)
+![Devices](images/three.png)
+![With no report](images/four.png)
+![With report](images/five.png)
+![With last report time](images/six.png)
